@@ -1,0 +1,1367 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+  <title>Eddy R Auto Center | Taller Mecánico en Santiago</title>
+
+  <meta name="description" content="Eddy R Auto Center - Taller mecánico en Santiago de los Caballeros. Servicio profesional, diagnóstico y reparación automotriz.">
+  <meta name="theme-color" content="#0b0d10">
+
+  <style>
+    :root {
+      --bg: #080a0d;
+      --bg-soft: #101318;
+      --card: #15191f;
+      --card-light: #1b2027;
+      --orange: #ff7a00;
+      --orange-light: #ff9d3d;
+      --yellow: #ffc400;
+      --white: #ffffff;
+      --text: #e8ebef;
+      --muted: #9da5ae;
+      --border: rgba(255,255,255,.09);
+      --green: #25d366;
+      --shadow: 0 20px 60px rgba(0,0,0,.35);
+    }
+
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    html {
+      scroll-behavior: smooth;
+    }
+
+    body {
+      font-family: Arial, Helvetica, sans-serif;
+      background:
+        radial-gradient(circle at 85% 10%, rgba(255,122,0,.12), transparent 28%),
+        var(--bg);
+      color: var(--text);
+      line-height: 1.6;
+    }
+
+    a {
+      color: inherit;
+      text-decoration: none;
+    }
+
+    img {
+      width: 100%;
+      display: block;
+    }
+
+    .container {
+      width: min(1120px, 92%);
+      margin: auto;
+    }
+
+    /* NAVBAR */
+
+    header {
+      position: fixed;
+      width: 100%;
+      top: 0;
+      z-index: 1000;
+      background: rgba(8,10,13,.88);
+      backdrop-filter: blur(14px);
+      border-bottom: 1px solid var(--border);
+    }
+
+    .nav {
+      height: 76px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+    }
+
+    .logo {
+      display: flex;
+      align-items: center;
+      gap: 11px;
+      font-weight: 900;
+      letter-spacing: -.5px;
+    }
+
+    .logo-icon {
+      width: 42px;
+      height: 42px;
+      border-radius: 10px;
+      background: linear-gradient(135deg, var(--orange), var(--yellow));
+      color: #111;
+      display: grid;
+      place-items: center;
+      font-size: 22px;
+      box-shadow: 0 8px 25px rgba(255,122,0,.22);
+    }
+
+    .logo span {
+      color: var(--orange-light);
+    }
+
+    nav {
+      display: flex;
+      gap: 28px;
+      color: #c8cdd3;
+      font-size: 14px;
+      font-weight: 700;
+    }
+
+    nav a:hover {
+      color: var(--orange-light);
+    }
+
+    .nav-button {
+      background: var(--orange);
+      color: #111;
+      padding: 11px 18px;
+      border-radius: 8px;
+      font-weight: 900;
+      font-size: 13px;
+    }
+
+    /* HERO */
+
+    .hero {
+      min-height: 760px;
+      padding-top: 76px;
+      display: flex;
+      align-items: center;
+      position: relative;
+      overflow: hidden;
+    }
+
+    .hero::before {
+      content: "";
+      position: absolute;
+      inset: 0;
+      background:
+        linear-gradient(90deg,
+          rgba(8,10,13,.98) 0%,
+          rgba(8,10,13,.90) 45%,
+          rgba(8,10,13,.45) 100%
+        ),
+        url("https://lh3.googleusercontent.com/gps-cs-s/AHRPTWmTjZixN3VTwfv8JLCKjGjpP1gYBCgP1hngdftFXv7Vc9EvBGnhVsqkim4MabBFNjpMDfU5obawnW_jp5MM0RS7MVK4VCf5BhvpG85uLcdd8hU4y1Dk0aqHXFSfpgZqmbJv0UcU-Q=w504-h240-k-no")
+        center/cover no-repeat;
+      z-index: -2;
+    }
+
+    .hero::after {
+      content: "";
+      position: absolute;
+      width: 500px;
+      height: 500px;
+      right: -200px;
+      bottom: -250px;
+      border-radius: 50%;
+      background: var(--orange);
+      opacity: .10;
+      filter: blur(60px);
+      z-index: -1;
+    }
+
+    .hero-content {
+      max-width: 720px;
+    }
+
+    .eyebrow {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      padding: 7px 12px;
+      border: 1px solid rgba(255,122,0,.35);
+      border-radius: 30px;
+      background: rgba(255,122,0,.08);
+      color: var(--orange-light);
+      font-size: 12px;
+      font-weight: 800;
+      text-transform: uppercase;
+      letter-spacing: 1.5px;
+      margin-bottom: 22px;
+    }
+
+    .eyebrow::before {
+      content: "";
+      width: 7px;
+      height: 7px;
+      border-radius: 50%;
+      background: #27d66b;
+      box-shadow: 0 0 10px #27d66b;
+    }
+
+    h1 {
+      font-size: clamp(46px, 7vw, 82px);
+      line-height: .95;
+      letter-spacing: -4px;
+      margin-bottom: 25px;
+      color: white;
+    }
+
+    h1 span {
+      color: var(--orange);
+    }
+
+    .hero-description {
+      max-width: 600px;
+      font-size: 18px;
+      color: #c0c6cd;
+      margin-bottom: 30px;
+    }
+
+    .hero-buttons {
+      display: flex;
+      gap: 12px;
+      flex-wrap: wrap;
+    }
+
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 9px;
+      padding: 14px 20px;
+      border-radius: 9px;
+      font-size: 14px;
+      font-weight: 900;
+      transition: .25s;
+    }
+
+    .btn:hover {
+      transform: translateY(-3px);
+    }
+
+    .btn-primary {
+      background: var(--orange);
+      color: #101010;
+      box-shadow: 0 12px 30px rgba(255,122,0,.22);
+    }
+
+    .btn-whatsapp {
+      background: var(--green);
+      color: white;
+    }
+
+    .btn-dark {
+      background: rgba(255,255,255,.07);
+      border: 1px solid var(--border);
+      color: white;
+    }
+
+    /* STATS */
+
+    .stats {
+      margin-top: -55px;
+      position: relative;
+      z-index: 5;
+    }
+
+    .stats-grid {
+      display: grid;
+      grid-template-columns: repeat(3,1fr);
+      background: rgba(21,25,31,.95);
+      border: 1px solid var(--border);
+      border-radius: 18px;
+      overflow: hidden;
+      box-shadow: var(--shadow);
+    }
+
+    .stat {
+      padding: 28px;
+      text-align: center;
+      border-right: 1px solid var(--border);
+    }
+
+    .stat:last-child {
+      border-right: 0;
+    }
+
+    .stat strong {
+      display: block;
+      color: var(--orange);
+      font-size: 30px;
+      margin-bottom: 3px;
+    }
+
+    .stat span {
+      color: var(--muted);
+      font-size: 13px;
+    }
+
+    /* SECTIONS */
+
+    section {
+      padding: 100px 0;
+    }
+
+    .section-header {
+      max-width: 680px;
+      margin-bottom: 50px;
+    }
+
+    .section-label {
+      color: var(--orange);
+      text-transform: uppercase;
+      font-weight: 900;
+      font-size: 12px;
+      letter-spacing: 2px;
+      margin-bottom: 12px;
+    }
+
+    h2 {
+      font-size: clamp(32px, 5vw, 52px);
+      line-height: 1.05;
+      letter-spacing: -2px;
+      color: white;
+    }
+
+    .section-header p {
+      color: var(--muted);
+      margin-top: 15px;
+    }
+
+    /* SERVICES */
+
+    .services {
+      background: var(--bg-soft);
+    }
+
+    .services-grid {
+      display: grid;
+      grid-template-columns: repeat(3,1fr);
+      gap: 18px;
+    }
+
+    .service {
+      background: var(--card);
+      border: 1px solid var(--border);
+      padding: 30px;
+      border-radius: 16px;
+      transition: .25s;
+      position: relative;
+      overflow: hidden;
+    }
+
+    .service:hover {
+      transform: translateY(-7px);
+      border-color: rgba(255,122,0,.45);
+    }
+
+    .service::after {
+      content: "";
+      position: absolute;
+      width: 90px;
+      height: 90px;
+      right: -35px;
+      bottom: -35px;
+      background: var(--orange);
+      opacity: .06;
+      border-radius: 50%;
+    }
+
+    .service-icon {
+      width: 48px;
+      height: 48px;
+      display: grid;
+      place-items: center;
+      background: rgba(255,122,0,.12);
+      color: var(--orange);
+      border-radius: 12px;
+      font-size: 23px;
+      margin-bottom: 20px;
+    }
+
+    .service h3 {
+      color: white;
+      font-size: 18px;
+      margin-bottom: 9px;
+    }
+
+    .service p {
+      color: var(--muted);
+      font-size: 14px;
+    }
+
+    /* ABOUT */
+
+    .about-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 70px;
+      align-items: center;
+    }
+
+    .about-image {
+      border-radius: 20px;
+      overflow: hidden;
+      border: 1px solid var(--border);
+      position: relative;
+      box-shadow: var(--shadow);
+    }
+
+    .about-image img {
+      min-height: 390px;
+      object-fit: cover;
+    }
+
+    .image-tag {
+      position: absolute;
+      bottom: 20px;
+      left: 20px;
+      background: rgba(8,10,13,.9);
+      border: 1px solid var(--border);
+      padding: 12px 16px;
+      border-radius: 10px;
+      font-size: 13px;
+      font-weight: 800;
+    }
+
+    .about-text p {
+      color: var(--muted);
+      margin: 20px 0;
+    }
+
+    .features {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 14px;
+      margin-top: 28px;
+    }
+
+    .feature {
+      padding: 15px;
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      background: var(--card);
+      font-size: 13px;
+      font-weight: 700;
+    }
+
+    .feature span {
+      color: var(--orange);
+      margin-right: 7px;
+    }
+
+    /* GALLERY */
+
+    .gallery {
+      background: var(--bg-soft);
+    }
+
+    .gallery-grid {
+      display: grid;
+      grid-template-columns: 1.5fr 1fr 1fr;
+      grid-auto-rows: 220px;
+      gap: 12px;
+    }
+
+    .gallery-item {
+      overflow: hidden;
+      border-radius: 14px;
+      border: 1px solid var(--border);
+    }
+
+    .gallery-item:first-child {
+      grid-row: span 2;
+    }
+
+    .gallery-item img {
+      height: 100%;
+      object-fit: cover;
+      transition: .4s;
+    }
+
+    .gallery-item:hover img {
+      transform: scale(1.05);
+    }
+
+    /* REVIEWS */
+
+    .review-grid {
+      display: grid;
+      grid-template-columns: repeat(3,1fr);
+      gap: 18px;
+    }
+
+    .review {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      padding: 25px;
+    }
+
+    .stars {
+      color: #ffc400;
+      letter-spacing: 2px;
+      margin-bottom: 17px;
+    }
+
+    .review p {
+      color: #c1c6cc;
+      font-size: 14px;
+      margin-bottom: 20px;
+    }
+
+    .review strong {
+      font-size: 13px;
+      color: white;
+    }
+
+    /* CONTACT */
+
+    .contact {
+      background:
+        linear-gradient(135deg, rgba(255,122,0,.13), transparent 45%),
+        var(--bg-soft);
+    }
+
+    .contact-box {
+      display: grid;
+      grid-template-columns: 1.2fr .8fr;
+      gap: 25px;
+    }
+
+    .contact-main,
+    .contact-card {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 18px;
+      padding: 35px;
+    }
+
+    .contact-main h2 {
+      margin-bottom: 15px;
+    }
+
+    .contact-main p {
+      color: var(--muted);
+      max-width: 600px;
+      margin-bottom: 25px;
+    }
+
+    .contact-info {
+      display: grid;
+      gap: 12px;
+    }
+
+    .info {
+      padding: 16px;
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      background: rgba(255,255,255,.025);
+    }
+
+    .info small {
+      display: block;
+      color: var(--muted);
+      margin-bottom: 4px;
+      font-size: 11px;
+      text-transform: uppercase;
+      letter-spacing: 1px;
+    }
+
+    .info strong {
+      font-size: 14px;
+    }
+
+    .contact-card {
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      align-items: center;
+      text-align: center;
+    }
+
+    .contact-card .big-icon {
+      width: 70px;
+      height: 70px;
+      border-radius: 50%;
+      display: grid;
+      place-items: center;
+      background: rgba(37,211,102,.12);
+      color: var(--green);
+      font-size: 35px;
+      margin-bottom: 18px;
+    }
+
+    .contact-card h3 {
+      color: white;
+      margin-bottom: 8px;
+    }
+
+    .contact-card p {
+      color: var(--muted);
+      font-size: 14px;
+      margin-bottom: 20px;
+    }
+
+    .contact-card .btn {
+      width: 100%;
+    }
+
+    /* FOOTER */
+
+    footer {
+      padding: 30px 0;
+      border-top: 1px solid var(--border);
+      background: #060709;
+    }
+
+    .footer-content {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 20px;
+    }
+
+    footer p {
+      color: var(--muted);
+      font-size: 12px;
+    }
+
+    /* FLOATING WHATSAPP */
+
+    .floating-whatsapp {
+      position: fixed;
+      right: 22px;
+      bottom: 22px;
+      z-index: 999;
+      width: 58px;
+      height: 58px;
+      border-radius: 50%;
+      background: var(--green);
+      color: white;
+      display: grid;
+      place-items: center;
+      font-size: 28px;
+      box-shadow: 0 10px 30px rgba(37,211,102,.3);
+      transition: .25s;
+    }
+
+    .floating-whatsapp:hover {
+      transform: scale(1.08);
+    }
+
+    /* MOBILE */
+
+    @media (max-width: 850px) {
+
+      nav {
+        display: none;
+      }
+
+      .nav-button {
+        padding: 9px 13px;
+      }
+
+      .hero {
+        min-height: 680px;
+      }
+
+      .hero::before {
+        background:
+          linear-gradient(90deg,
+            rgba(8,10,13,.96),
+            rgba(8,10,13,.75)
+          ),
+          url("https://lh3.googleusercontent.com/gps-cs-s/AHRPTWmTjZixN3VTwfv8JLCKjGjpP1gYBCgP1hngdftFXv7Vc9EvBGnhVsqkim4MabBFNjpMDfU5obawnW_jp5MM0RS7MVK4VCf5BhvpG85uLcdd8hU4y1Dk0aqHXFSfpgZqmbJv0UcU-Q=w504-h240-k-no")
+          center/cover no-repeat;
+      }
+
+      h1 {
+        font-size: 52px;
+        letter-spacing: -2.5px;
+      }
+
+      .stats-grid {
+        grid-template-columns: 1fr;
+      }
+
+      .stat {
+        border-right: 0;
+        border-bottom: 1px solid var(--border);
+      }
+
+      .stat:last-child {
+        border-bottom: 0;
+      }
+
+      .services-grid,
+      .review-grid {
+        grid-template-columns: 1fr;
+      }
+
+      .about-grid,
+      .contact-box {
+        grid-template-columns: 1fr;
+      }
+
+      .about-grid {
+        gap: 35px;
+      }
+
+      .gallery-grid {
+        grid-template-columns: 1fr 1fr;
+        grid-auto-rows: 180px;
+      }
+
+      .gallery-item:first-child {
+        grid-row: span 1;
+      }
+
+      .footer-content {
+        flex-direction: column;
+        text-align: center;
+      }
+    }
+
+    @media (max-width: 520px) {
+
+      .container {
+        width: 90%;
+      }
+
+      .nav {
+        height: 68px;
+      }
+
+      .logo {
+        font-size: 13px;
+      }
+
+      .logo-icon {
+        width: 36px;
+        height: 36px;
+      }
+
+      .nav-button {
+        font-size: 11px;
+      }
+
+      .hero {
+        padding-top: 68px;
+        min-height: 650px;
+      }
+
+      h1 {
+        font-size: 46px;
+      }
+
+      .hero-description {
+        font-size: 16px;
+      }
+
+      .hero-buttons {
+        flex-direction: column;
+      }
+
+      .hero-buttons .btn {
+        width: 100%;
+      }
+
+      section {
+        padding: 75px 0;
+      }
+
+      .features {
+        grid-template-columns: 1fr;
+      }
+
+      .gallery-grid {
+        grid-template-columns: 1fr;
+      }
+
+      .gallery-item {
+        height: 250px;
+      }
+
+      .contact-main,
+      .contact-card {
+        padding: 25px;
+      }
+    }
+  </style>
+</head>
+
+<body>
+
+  <!-- HEADER -->
+
+  <header>
+    <div class="container nav">
+
+      <a href="#" class="logo">
+        <div class="logo-icon">🔧</div>
+        <div>
+          Eddy R <span>Auto Center</span>
+        </div>
+      </a>
+
+      <nav>
+        <a href="#servicios">Servicios</a>
+        <a href="#nosotros">Nosotros</a>
+        <a href="#galeria">Galería</a>
+        <a href="#contacto">Contacto</a>
+      </nav>
+
+      <a
+        class="nav-button"
+        href="https://wa.me/18294106489?text=Hola%20Eddy%20R%20Auto%20Center,%20quiero%20consultar%20sobre%20un%20servicio."
+        target="_blank">
+        WhatsApp
+      </a>
+
+    </div>
+  </header>
+
+
+  <!-- HERO -->
+
+  <main>
+
+    <section class="hero">
+
+      <div class="container">
+
+        <div class="hero-content">
+
+          <div class="eyebrow">
+            Taller mecánico en Santiago
+          </div>
+
+          <h1>
+            Tu vehículo.<br>
+            Nuestro <span>trabajo.</span>
+          </h1>
+
+          <p class="hero-description">
+            Servicio automotriz profesional con diagnóstico preciso,
+            atención responsable y soluciones pensadas para que vuelvas
+            a la carretera con confianza.
+          </p>
+
+          <div class="hero-buttons">
+
+            <a
+              href="https://wa.me/18294106489?text=Hola%20Eddy%20R%20Auto%20Center,%20quiero%20consultar%20sobre%20un%20servicio."
+              target="_blank"
+              class="btn btn-whatsapp">
+              💬 Escribir por WhatsApp
+            </a>
+
+            <a
+              href="tel:+18292549369"
+              class="btn btn-primary">
+              📞 Llamar ahora
+            </a>
+
+            <a
+              href="https://www.google.com/maps/search/?api=1&query=Calle+C%2C+Santiago+de+los+Caballeros%2C+Republica+Dominicana"
+              target="_blank"
+              class="btn btn-dark">
+              📍 Cómo llegar
+            </a>
+
+          </div>
+
+        </div>
+
+      </div>
+
+    </section>
+
+
+    <!-- STATS -->
+
+    <div class="stats">
+
+      <div class="container">
+
+        <div class="stats-grid">
+
+          <div class="stat">
+            <strong>4.8 ★</strong>
+            <span>Calificación de clientes</span>
+          </div>
+
+          <div class="stat">
+            <strong>40+</strong>
+            <span>Reseñas verificadas</span>
+          </div>
+
+          <div class="stat">
+            <strong>10/10</strong>
+            <span>Compromiso con el servicio</span>
+          </div>
+
+        </div>
+
+      </div>
+
+    </div>
+
+
+    <!-- SERVICES -->
+
+    <section class="services" id="servicios">
+
+      <div class="container">
+
+        <div class="section-header">
+
+          <div class="section-label">
+            Lo que hacemos
+          </div>
+
+          <h2>
+            Soluciones para mantener tu vehículo en forma.
+          </h2>
+
+          <p>
+            Desde una revisión hasta una reparación, trabajamos para
+            encontrar el problema y resolverlo de forma responsable.
+          </p>
+
+        </div>
+
+
+        <div class="services-grid">
+
+          <article class="service">
+
+            <div class="service-icon">🔍</div>
+
+            <h3>Diagnóstico automotriz</h3>
+
+            <p>
+              Revisamos el vehículo para identificar fallas y encontrar
+              la causa real del problema.
+            </p>
+
+          </article>
+
+
+          <article class="service">
+
+            <div class="service-icon">⚙️</div>
+
+            <h3>Mecánica general</h3>
+
+            <p>
+              Mantenimiento y reparación de los principales sistemas
+              mecánicos de tu vehículo.
+            </p>
+
+          </article>
+
+
+          <article class="service">
+
+            <div class="service-icon">🛠️</div>
+
+            <h3>Reparaciones</h3>
+
+            <p>
+              Soluciones prácticas para que tu automóvil vuelva a
+              funcionar correctamente.
+            </p>
+
+          </article>
+
+
+          <article class="service">
+
+            <div class="service-icon">🚗</div>
+
+            <h3>Revisión del vehículo</h3>
+
+            <p>
+              Evaluamos el estado general del vehículo antes de que
+              un pequeño problema se convierta en uno mayor.
+            </p>
+
+          </article>
+
+
+          <article class="service">
+
+            <div class="service-icon">⚡</div>
+
+            <h3>Detección de fallas</h3>
+
+            <p>
+              Buscamos el origen de los problemas para evitar
+              reparaciones innecesarias.
+            </p>
+
+          </article>
+
+
+          <article class="service">
+
+            <div class="service-icon">✅</div>
+
+            <h3>Servicio responsable</h3>
+
+            <p>
+              Atención basada en seriedad, honestidad y comunicación
+              clara con nuestros clientes.
+            </p>
+
+          </article>
+
+        </div>
+
+      </div>
+
+    </section>
+
+
+    <!-- ABOUT -->
+
+    <section id="nosotros">
+
+      <div class="container">
+
+        <div class="about-grid">
+
+          <div class="about-image">
+
+            <img
+              src="https://lh3.googleusercontent.com/gps-cs-s/AHRPTWlADSMA6eTQYbKaoadxQuLTMdhYFX3wxhAn3kWQKkNJDpnM4C5oaUQq8AE6GJxSFdFBP34i_3UnwlG52gSiNMJcJ4YnCZKjYvmZFOgGwCEFqwO4DVQfIStGQROD23fv4hy1WS9Hag=w297-h298-k-no"
+              alt="Eddy R Auto Center">
+
+            <div class="image-tag">
+              🔧 Servicio automotriz
+            </div>
+
+          </div>
+
+
+          <div class="about-text">
+
+            <div class="section-label">
+              Eddy R Auto Center
+            </div>
+
+            <h2>
+              Seriedad cuando tu vehículo más la necesita.
+            </h2>
+
+            <p>
+              En Eddy R Auto Center nos enfocamos en ofrecer un servicio
+              mecánico profesional, directo y responsable.
+            </p>
+
+            <p>
+              Nuestros clientes destacan especialmente la atención,
+              la honestidad y la capacidad para detectar problemas
+              rápidamente.
+            </p>
+
+
+            <div class="features">
+
+              <div class="feature">
+                <span>✓</span> Atención profesional
+              </div>
+
+              <div class="feature">
+                <span>✓</span> Diagnóstico preciso
+              </div>
+
+              <div class="feature">
+                <span>✓</span> Servicio responsable
+              </div>
+
+              <div class="feature">
+                <span>✓</span> Trato honesto
+              </div>
+
+            </div>
+
+          </div>
+
+        </div>
+
+      </div>
+
+    </section>
+
+
+    <!-- GALLERY -->
+
+    <section class="gallery" id="galeria">
+
+      <div class="container">
+
+        <div class="section-header">
+
+          <div class="section-label">
+            Nuestro espacio
+          </div>
+
+          <h2>
+            Conoce Eddy R Auto Center.
+          </h2>
+
+          <p>
+            Un vistazo al taller y al trabajo que realizamos.
+          </p>
+
+        </div>
+
+
+        <div class="gallery-grid">
+
+          <div class="gallery-item">
+
+            <img
+              src="https://lh3.googleusercontent.com/gps-cs-s/AHRPTWlapbvcyAbcQ7lRYJ45mljrs-1n3ktYcm1B25ukfgWxxR-nstDQOdUS29uoBFYska-Ypja3j5NTYCuXiWIqfu_3vWAZIWbyEP5OyM9scobcvJqWY2V4cW6-Kj5R4QE9ZUxs-BYHFQ=w408-h545-k-no"
+              alt="Eddy R Auto Center">
+
+          </div>
+
+          <div class="gallery-item">
+
+            <img
+              src="https://lh3.googleusercontent.com/gps-cs-s/AHRPTWlADSMA6eTQYbKaoadxQuLTMdhYFX3wxhAn3kWQKkNJDpnM4C5oaUQq8AE6GJxSFdFBP34i_3UnwlG52gSiNMJcJ4YnCZKjYvmZFOgGwCEFqwO4DVQfIStGQROD23fv4hy1WS9Hag=w397-h298-k-no"
+              alt="Interior del taller">
+
+          </div>
+
+          <div class="gallery-item">
+
+            <img
+              src="https://lh3.googleusercontent.com/gps-cs-s/AHRPTWk9cp2RF4FjHj5k07CLUJS2W2reest2_qjCPAGtysMpSv93walFqN3yMYt1IlH9u3EkHXTw9doEyZyKOkP4B_xiMiwnaYN8jJFDhhzz1P2HNOMUj2R3vOFuLkVanoVzePMRQmnV6Q=w298-h298-k-no"
+              alt="Servicio automotriz">
+
+          </div>
+
+          <div class="gallery-item">
+
+            <img
+              src="https://lh3.googleusercontent.com/gps-cs-s/AHRPTWlm3G8lMp4FqxlBjYw6hn2iv-bZgUF4nmzrOXtezEuVrz3_ECObfBkj-7iI8t_DgRg9iS8_gwiT-CnkfByhO_m9kjlRv2CzVb9JvMHDedn5XiAygVkXtm0YonMEXcwix4L3RTlu=w397-h298-k-no"
+              alt="Taller mecánico">
+
+          </div>
+
+        </div>
+
+      </div>
+
+    </section>
+
+
+    <!-- REVIEWS -->
+
+    <section>
+
+      <div class="container">
+
+        <div class="section-header">
+
+          <div class="section-label">
+            Clientes
+          </div>
+
+          <h2>
+            Lo que dicen quienes nos visitan.
+          </h2>
+
+        </div>
+
+
+        <div class="review-grid">
+
+          <article class="review">
+
+            <div class="stars">★★★★★</div>
+
+            <p>
+              “Excelente servicio, sobre todo seriedad y honestidad.
+              Fue lo que recibí en un chequeo que hice, resolvieron de una vez.”
+            </p>
+
+            <strong>— Jose Javier Ynoa Polanco</strong>
+
+          </article>
+
+
+          <article class="review">
+
+            <div class="stars">★★★★★</div>
+
+            <p>
+              “Muy buen servicio.”
+            </p>
+
+            <strong>— Mau 6842</strong>
+
+          </article>
+
+
+          <article class="review">
+
+            <div class="stars">★★★★★</div>
+
+            <p>
+              “Excelente servicio.”
+            </p>
+
+            <strong>— Ariel Polanco</strong>
+
+          </article>
+
+        </div>
+
+      </div>
+
+    </section>
+
+
+    <!-- CONTACT -->
+
+    <section class="contact" id="contacto">
+
+      <div class="container">
+
+        <div class="contact-box">
+
+          <div class="contact-main">
+
+            <div class="section-label">
+              Visítanos
+            </div>
+
+            <h2>
+              ¿Tu vehículo necesita atención?
+            </h2>
+
+            <p>
+              Escríbenos por WhatsApp o llámanos para consultar
+              sobre tu vehículo y conocer cómo podemos ayudarte.
+            </p>
+
+
+            <div class="contact-info">
+
+              <div class="info">
+
+                <small>WhatsApp</small>
+
+                <strong>
+                  +1 829-410-6489
+                </strong>
+
+              </div>
+
+
+              <div class="info">
+
+                <small>Dirección</small>
+
+                <strong>
+                  Calle C, Santiago de los Caballeros,
+                  República Dominicana
+                </strong>
+
+              </div>
+
+
+              <div class="info">
+
+                <small>Horario indicado</small>
+
+                <strong>
+                  Abierto · Cierra a las 6:00 p. m.
+                </strong>
+
+              </div>
+
+            </div>
+
+          </div>
+
+
+          <div class="contact-card">
+
+            <div class="big-icon">
+              💬
+            </div>
+
+            <h3>
+              Habla con nosotros
+            </h3>
+
+            <p>
+              Consulta directamente por WhatsApp.
+            </p>
+
+            <a
+              href="https://wa.me/18294106489?text=Hola%20Eddy%20R%20Auto%20Center,%20quiero%20consultar%20sobre%20mi%20vehiculo."
+              target="_blank"
+              class="btn btn-whatsapp">
+              Abrir WhatsApp
+            </a>
+
+            <br>
+
+            <a
+              href="https://www.google.com/maps/search/?api=1&query=Calle+C%2C+Santiago+de+los+Caballeros%2C+Republica%20Dominicana"
+              target="_blank"
+              class="btn btn-dark">
+              📍 Ver ubicación
+            </a>
+
+          </div>
+
+        </div>
+
+      </div>
+
+    </section>
+
+  </main>
+
+
+  <!-- FOOTER -->
+
+  <footer>
+
+    <div class="container footer-content">
+
+      <div class="logo">
+
+        <div class="logo-icon">🔧</div>
+
+        <div>
+          Eddy R <span>Auto Center</span>
+        </div>
+
+      </div>
+
+      <p>
+        © 2026 Eddy R Auto Center · Santiago de los Caballeros
+      </p>
+
+    </div>
+
+  </footer>
+
+
+  <!-- FLOATING WHATSAPP -->
+
+  <a
+    class="floating-whatsapp"
+    href="https://wa.me/18294106489?text=Hola%20Eddy%20R%20Auto%20Center,%20quiero%20hacer%20una%20consulta."
+    target="_blank"
+    aria-label="Contactar por WhatsApp">
+    ☎
+  </a>
+
+</body>
+</html>
